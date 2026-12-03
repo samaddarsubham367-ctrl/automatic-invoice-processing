@@ -1,60 +1,19 @@
-AI-Powered Automatic Invoice Processing
+# Automatic Invoice Processing
 
-A Python-based invoice processing demo project designed to demonstrate how invoice-related tasks can be organized and automated.
+A simple accounting and GST invoicing web app built with Python, Flask and SQLite.
 
-Project Overview
+## Features
+- Party ledger with payments and running balance
+- Product and stock management
+- GST invoices with automatic CGST, SGST and IGST
+- PDF invoice download
+- Sales register and GST summary reports
+- Login and one-click database backup
 
-This project is a beginner-friendly automation portfolio project. It demonstrates a starting point for processing invoice information using Python.
+## How to run
+1. Install the requirements: `pip install -r requirements.txt`
+2. Start the app: `python app.py`
+3. Open `http://127.0.0.1:5000` in your browser
 
-Project Goals
-
-- Simplify invoice-related data processing.
-- Reduce repetitive manual work.
-- Demonstrate Python automation concepts.
-- Calculate sample GST as CGST + SGST for intra-state supplies or IGST for inter-state supplies.
-- Build a foundation for future AI-powered workflows.
-
-Technology Used
-
-- Python
-- GitHub
-
-Project Structure
-
-automatic-invoice-processing/
-│
-├── README.md
-├── .gitignore
-└── invoice_process.py
-
-How to Run
-
-1. Install Python 3.
-2. Download or clone this repository.
-3. Open the project folder.
-4. Run:
-
-python invoice_process.py
-
-Future Improvements
-
-- Invoice data extraction using OCR.
-- AI-powered invoice recognition.
-- Google Sheets integration.
-- Automated invoice record management.
-- Error handling and validation.
-- More complete GST rules, invoice validation, and automated tests.
-
-Project Status
-
-Demo / Portfolio Project — Under Development.
-
-Author
-
-Subham Samaddar
-
-GitHub: https://github.com/samaddarsubham367-ctrl
-
----
-
-Note: This is a demonstration project, not yet a production-ready invoice automation system.
+## Default login
+Username: `admin`, password: `admin123`. Change these before real use.
