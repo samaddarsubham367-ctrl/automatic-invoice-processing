@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+Dashboard
+Total Sales Rs. {{ sales }}
+To Receive Rs. {{ to_receive }}
+Low Stock (5 or less)
+
+  Product Stock
+  {% for p in low_stock %} {{ p['name'] }} {{ p['stock'] }}
+  {% else %} All good {% endfor %}
+
+{% endblock %}
