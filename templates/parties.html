@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Parties</h2>
+<form method="post">
+  <input name="name" placeholder="Name" required>
+  <input name="phone" placeholder="Phone">
+  <input name="state" placeholder="State" value="West Bengal" required>
+  <input name="gstin" placeholder="GSTIN">
+  <select name="party_type">
+    <option value="customer">Customer</option>
+    <option value="supplier">Supplier</option>
+  </select>
+  <button>Add Party</button>
+</form>
+<table>
+  <tr><th>Name</th><th>Type</th><th>State</th><th>Balance (Rs.)</th><th></th></tr>
+  {% for p, bal in data %}
+  <tr>
+    <td>{{ p['name'] }}</td><td>{{ p['party_type'] }}</td><td>{{ p['state'] }}</td>
+    <td>{{ bal }}</td>
+    <td><a href="{{ url_for('ledger', party_id=p['id']) }}">Ledger</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
