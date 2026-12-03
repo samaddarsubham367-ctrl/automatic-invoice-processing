@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+Ledger: {{ party['name'] }}
+Balance due: Rs. {{ balance }}
+
+
+  Date Details Debit Credit Balance
+  {% for e, bal in rows %}
+  {{ e['d'] }} {{ e['ref'] }} {{ e['debit'] }} {{ e['credit'] }} {{ bal }}
+  {% endfor %}
+
+{% endblock %}
