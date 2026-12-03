@@ -11,6 +11,7 @@ Project Goals
 - Simplify invoice-related data processing.
 - Reduce repetitive manual work.
 - Demonstrate Python automation concepts.
+- Calculate sample GST as CGST + SGST for intra-state supplies or IGST for inter-state supplies.
 - Build a foundation for future AI-powered workflows.
 
 Technology Used
@@ -42,6 +43,7 @@ Future Improvements
 - Google Sheets integration.
 - Automated invoice record management.
 - Error handling and validation.
+- More complete GST rules, invoice validation, and automated tests.
 
 Project Status
 
