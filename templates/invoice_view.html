@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Tax Invoice {{ inv['invoice_no'] }}</h2>
+<p>Date: {{ inv['invoice_date'] }}<br>
+Customer: {{ inv['party_name'] }} ({{ inv['party_state'] }}) GSTIN: {{ inv['gstin'] or '-' }}<br>
+Supplier State: {{ inv['supplier_state'] }}</p>
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Price</th><th>GST %</th><th>Total (with GST)</th></tr>
+  {% for it in items %}
+  <tr><td>{{ it['name'] }}</td><td>{{ it['quantity'] }}</td><td>{{ it['price'] }}</td><td>{{ it['gst_rate'] }}</td><td>{{ it['line_total'] }}</td></tr>
+  {% endfor %}
+</table>
+<p>Subtotal: Rs. {{ inv['subtotal'] }}</p>
+{% if inv['igst'] != '0.00' %}
+  <p>IGST: Rs. {{ inv['igst'] }}</p>
+{% else %}
+  <p>CGST: Rs. {{ inv['cgst'] }}<br>SGST: Rs. {{ inv['sgst'] }}</p>
+{% endif %}
+<h3>Grand Total: Rs. {{ inv['total'] }}</h3>
+<button onclick="window.print()">Print</button>
+<a href="{{ url_for('invoice_pdf', invoice_id=inv['id']) }}">Download PDF</a>
+{% endblock %}
