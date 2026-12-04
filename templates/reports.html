@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports</h2>
+<h3>GST Summary</h3>
+<p>CGST: Rs. {{ gst['cgst'] }} | SGST: Rs. {{ gst['sgst'] }} | IGST: Rs. {{ gst['igst'] }}</p>
+<h3>Sales Register</h3>
+<table>
+  <tr><th>Date</th><th>Invoice</th><th>Party</th><th>Subtotal</th><th>CGST</th><th>SGST</th><th>IGST</th><th>Total</th></tr>
+  {% for s in sales %}
+  <tr>
+    <td>{{ s['invoice_date'] }}</td><td>{{ s['invoice_no'] }}</td><td>{{ s['name'] }}</td>
+    <td>{{ s['subtotal'] }}</td><td>{{ s['cgst'] }}</td><td>{{ s['sgst'] }}</td><td>{{ s['igst'] }}</td><td>{{ s['total'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
