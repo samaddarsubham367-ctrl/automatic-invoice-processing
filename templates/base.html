@@ -24,6 +24,8 @@
     <a href="{{ url_for('products') }}">Products</a>
     <a href="{{ url_for('invoice_new') }}">New Invoice</a>
     <a href="{{ url_for('reports') }}">Reports</a>
+<a href="{{ url_for('backup') }}">Backup</a>
+<a href="{{ url_for('logout') }}">Logout</a>
   </nav>
   <div class="box">
     {% with msgs = get_flashed_messages() %}
