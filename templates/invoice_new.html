@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>New GST Invoice</h2>
+<form method="post">
+  <select name="party_id" required>
+    {% for p in parties %}<option value="{{ p['id'] }}">{{ p['name'] }} ({{ p['state'] }})</option>{% endfor %}
+  </select>
+  {% for i in range(5) %}
+  <div>
+    <select name="product_id">
+      <option value="">-- select product --</option>
+      {% for p in products %}<option value="{{ p['id'] }}">{{ p['name'] }} (Rs. {{ p['price'] }}, stock {{ p['stock'] }})</option>{% endfor %}
+    </select>
+    <input name="quantity" type="number" min="1" placeholder="Qty">
+  </div>
+  {% endfor %}
+  <button>Create Invoice</button>
+</form>
+{% endblock %}
