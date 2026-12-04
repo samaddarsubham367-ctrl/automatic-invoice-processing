@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-Dashboard
-Total Sales Rs. {{ sales }}
-To Receive Rs. {{ to_receive }}
-Low Stock (5 or less)
-
-  Product Stock
-  {% for p in low_stock %} {{ p['name'] }} {{ p['stock'] }}
-  {% else %} All good {% endfor %}
-
+<h2>Dashboard</h2>
+<div class="card"><b>Total Sales</b><br>Rs. {{ sales }}</div>
+<div class="card"><b>To Receive</b><br>Rs. {{ to_receive }}</div>
+<h3>Low Stock (5 or less)</h3>
+<table>
+  <tr><th>Product</th><th>Stock</th></tr>
+  {% for p in low_stock %}<tr><td>{{ p['name'] }}</td><td>{{ p['stock'] }}</td></tr>
+  {% else %}<tr><td colspan="2">All good</td></tr>{% endfor %}
+</table>
 {% endblock %}
