@@ -1,1 +1,35 @@
 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Tally-Khata</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+    nav { background: #1f3a5f; padding: 12px 20px; }
+    nav a { color: #fff; margin-right: 18px; text-decoration: none; }
+    .box { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    input, select, button { padding: 8px; margin: 4px 4px 4px 0; }
+    button { background: #1f3a5f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    .flash { background: #ffe0e0; padding: 8px; border-radius: 4px; }
+    .card { display: inline-block; background: #eef3fa; padding: 14px 22px; margin-right: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('parties') }}">Parties</a>
+    <a href="{{ url_for('products') }}">Products</a>
+    <a href="{{ url_for('invoice_new') }}">New Invoice</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+  </nav>
+  <div class="box">
+    {% with msgs = get_flashed_messages() %}
+      {% for m in msgs %}<p class="flash">{{ m }}</p>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
